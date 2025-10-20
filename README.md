@@ -66,82 +66,133 @@ React	JavaScript library for building dynamic, interactive user interfaces.
 Docker	Containerization platform to ensure consistent environments and simplify deployment.
 GitHub Actions	Automates testing and deployment through CI/CD workflows.
 Nginx	Serves as a reverse proxy and load balancer for production.
-🗄️ Database Design
-Entities and Fields
 
-User
+# Database Design
 
-id (PK)
+The database for the Airbnb Clone Project is designed to efficiently manage users, property listings, bookings, reviews, and payments. It ensures smooth relationships between hosts, guests, and the platform’s features while maintaining data integrity and performance.
 
-name
+Key Entities
+1. Users
 
-email
+Description: Represents both hosts and guests registered on the platform.
 
-password_hash
+Important Fields:
 
-role (guest, host, admin)
+id – Unique identifier for each user
 
-Property
+full_name – User’s full name
 
-id (PK)
+email – Unique email address for login and communication
 
-owner_id (FK → User)
+password_hash – Encrypted user password
 
-title
+role – Defines user type (host or guest)
 
-description
+Relationships:
 
-price_per_night
+A user (host) can list multiple properties.
 
-location
+A user (guest) can make multiple bookings and leave reviews.
 
-Booking
+2. Properties
 
-id (PK)
+Description: Represents the listings (homes, apartments, rooms) available for rent.
 
-property_id (FK → Property)
+Important Fields:
 
-guest_id (FK → User)
+id – Unique identifier for each property
 
-start_date
+host_id – References the user who owns the property
 
-end_date
+title – Property name or headline
 
-status (confirmed, cancelled)
+description – Detailed property information
 
-Review
+location – Address or coordinates of the property
 
-id (PK)
+Relationships:
 
-user_id (FK → User)
+Each property belongs to one host (Users).
 
-property_id (FK → Property)
+A property can have multiple bookings and reviews.
 
-rating (1–5)
+3. Bookings
 
-comment
+Description: Tracks reservations made by guests for specific properties.
 
-Payment
+Important Fields:
 
-id (PK)
+id – Unique booking identifier
 
-booking_id (FK → Booking)
+user_id – References the guest who made the booking
 
-amount
+property_id – References the booked property
 
-payment_status
+check_in_date – Booking start date
 
-timestamp
+check_out_date – Booking end date
 
-Relationships
+Relationships:
 
-A user can own multiple properties.
+Each booking is made by one user and linked to one property.
 
-A property can have many bookings and reviews.
+A booking may have one associated payment record.
 
-Each booking is linked to one property and one guest.
+4. Reviews
 
-Each booking has one associated payment.
+Description: Stores feedback and ratings from guests about properties they stayed in.
+
+Important Fields:
+
+id – Unique review identifier
+
+user_id – References the guest who left the review
+
+property_id – References the reviewed property
+
+rating – Numeric score (e.g., 1–5)
+
+comment – Written feedback from the guest
+
+Relationships:
+
+Each review is associated with one property and one user.
+
+A property can have multiple reviews.
+
+5. Payments
+
+Description: Captures payment details for bookings made on the platform.
+
+Important Fields:
+
+id – Unique payment identifier
+
+booking_id – References the booking being paid for
+
+amount – Total payment amount
+
+payment_method – Type of payment (e.g., card, PayPal)
+
+status – Payment state (e.g., pending, completed, failed)
+
+Relationships:
+
+Each payment belongs to a single booking.
+
+Each booking has one corresponding payment record.
+
+Entity Relationship Summary
+
+User ↔ Property: One-to-Many (a host can have many properties)
+
+User ↔ Booking: One-to-Many (a guest can make multiple bookings)
+
+Property ↔ Booking: One-to-Many (a property can be booked many times)
+
+Property ↔ Review: One-to-Many (a property can have multiple reviews)
+
+Booking ↔ Payment: One-to-One (each booking has one payment)
 
 # Feature Breakdown
 
